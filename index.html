@@ -1,0 +1,59 @@
+<!doctype html>
+<html>
+  <body>
+    <h1>Fortune Maker</h1>
+
+    <!-- Step 1: Greeting -->
+    <input id="nameInput" placeholder="Type your name here" />
+    <button id="greetBtn">Greet me</button>
+    <p id="greetingOutput"></p>
+
+    <!-- Step 2: Three fortunes -->
+    <button id="showThreeBtn">Show a fortune (3)</button>
+    <p id="fortuneDisplay"></p>
+
+    <!-- Step 3: GPT fortunes -->
+    <button id="showGptBtn">Show a GPT fortune (10)</button>
+    <p id="gptFortuneDisplay"></p>
+
+    <script>
+      // STEP 1: Greeting --------------------------
+      document.getElementById('greetBtn').addEventListener('click', () => {
+        let name = document.getElementById('nameInput').value;
+        const greeting = `Hello, ${name}! Welcome to the Fortune Maker!`;
+        document.getElementById('greetingOutput').textContent = greeting;
+      });
+
+      // STEP 2: Three fortunes --------------------
+      const fortune1 = 'You will get 100 on the math test today! 😊';
+      const fortune2 = 'You will win the basketball tournament today!';
+      const fortune3 = 'You will win the lottery ticket today!.';
+
+      const threeFortunes = [fortune1, fortune2, fortune3];
+
+      document.getElementById('showThreeBtn').addEventListener('click', () => {
+        const randomIndex = Math.floor(Math.random() * threeFortunes.length);
+        document.getElementById('fortuneDisplay').textContent = threeFortunes[randomIndex];
+      });
+
+      // STEP 3: GPT fortunes ----------------------
+      const gptFortunes = [
+        'You will face off trimulia tomorrow.',
+        'There are other fish in the ocean.',
+        'Someone is thinking of you right now.',
+        'New opportunities are around the corner.',
+        'Jesus loves you.',
+        'Bradley loves you.',
+        'You will find love someday.',
+        'Your kindness will come back to you.',
+        'Basketball will be your number one therapy.',
+        'You are stronger than you think.'
+      ];
+
+      document.getElementById('showGptBtn').addEventListener('click', () => {
+        const randomIndex = Math.floor(Math.random() * gptFortunes.length);
+        document.getElementById('gptFortuneDisplay').textContent = gptFortunes[randomIndex];
+      });
+    </script>
+  </body>
+</html>
